@@ -1,0 +1,19 @@
+.completed-task {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.priority-badge {
+    text-transform: uppercase;
+    font-size: 0.65rem;
+}
+
+.slds-item {
+    background-color: var(--slds-g-color-neutral-base-100, #ffffff);
+    border-radius: 0.25rem;
+    transition: background-color 0.2s ease;
+}
+
+.slds-item:hover {
+    background-color: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}

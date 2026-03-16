@@ -1,0 +1,108 @@
+<template>
+    <lightning-card title="ToDo App" icon-name="standard:task">
+
+        <!-- ToDo作成フォーム -->
+        <div class="slds-p-around_medium slds-border_bottom">
+            <div class="slds-grid slds-gutters slds-wrap">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12 slds-p-bottom_small">
+                    <lightning-input
+                        type="text"
+                        label="タスクの内容"
+                        placeholder="新しいタスクを入力..."
+                        data-id="description"
+                        value={newTodoDescription}
+                        onchange={handleDescriptionChange}>
+                    </lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-p-bottom_small">
+                    <lightning-combobox
+                        label="優先度"
+                        value={newTodoPriority}
+                        options={priorityOptions}
+                        onchange={handlePriorityChange}>
+                    </lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-2 slds-medium-size_3-of-12 slds-p-bottom_small slds-flex slds-align-bottom">
+                    <lightning-button
+                        variant="brand"
+                        label="追加"
+                        onclick={handleAddTodo}
+                        class="slds-m-top_medium">
+                    </lightning-button>
+                </div>
+            </div>
+        </div>
+        <!-- /ToDo作成フォーム -->
+
+        <!-- ToDo一覧 -->
+        <div class="slds-p-around_medium">
+            <template if:true={hasTodos}>
+                <div class="slds-text-body_small slds-text-color_weak slds-p-bottom_small">
+                    完了: {completedCount} / {totalCount}
+                </div>
+
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={todos} for:item="todo">
+                        <li key={todo.id} class="slds-item slds-p-vertical_small">
+                            <div class="slds-grid slds-grid_vertical-align-center">
+                                <div class="slds-col slds-grow">
+                                    <div class="slds-grid slds-grid_vertical-align-center">
+                                        <lightning-input
+                                            type="checkbox"
+                                            checked={todo.completed}
+                                            data-id={todo.id}
+                                            onchange={handleToggleComplete}
+                                            class="slds-m-right_small">
+                                        </lightning-input>
+                                        <div class={todo.completed ? 'completed-task' : ''}>
+                                            <span class="slds-text-body_regular">{todo.description}</span>
+                                            <template if:true={todo.priority}>
+                                                <lightning-badge
+                                                    label={todo.priority}
+                                                    class="slds-m-left_small priority-badge">
+                                                </lightning-badge>
+                                            </template>
+                                        </div>
+                                    </div>
+                                    <div class="slds-text-body_small slds-text-color_weak slds-m-left_x-large">
+                                        {todo.createdAt}
+                                    </div>
+                                </div>
+                                <div class="slds-col slds-no-flex">
+                                    <lightning-button-icon
+                                        icon-name="utility:delete"
+                                        variant="bare"
+                                        alternative-text="削除"
+                                        data-id={todo.id}
+                                        onclick={handleDeleteTodo}>
+                                    </lightning-button-icon>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+
+                <div class="slds-p-top_medium">
+                    <lightning-button
+                        variant="destructive"
+                        label="完了済みを削除"
+                        onclick={handleClearCompleted}
+                        disabled={completedCount === 0}>
+                    </lightning-button>
+                </div>
+            </template>
+
+            <template if:false={hasTodos}>
+                <div class="slds-align_absolute-center slds-p-around_large">
+                    <div class="slds-text-color_weak">
+                        <lightning-icon icon-name="utility:check" size="large" class="slds-m-bottom_small"></lightning-icon>
+                        <p class="slds-text-heading_small slds-p-top_small">タスクがありません</p>
+                        <p class="slds-text-body_small">新しいタスクを追加してください</p>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <!-- /ToDo一覧 -->
+
+    </lightning-card>
+</template>
